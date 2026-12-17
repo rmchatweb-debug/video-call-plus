@@ -3,347 +3,404 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080b18">
 <title>VIDEO CALL PLUS</title>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:#080b18;
- color:white;
- font-family:Tahoma,Arial,sans-serif;
- min-height:100vh;
-}
-header{
- padding:20px;
- text-align:center;
- border-bottom:1px solid #252d48;
- background:#0d1224;
-}
-.logo{
- font-size:27px;
- font-weight:bold;
- color:#36dfff;
- text-shadow:0 0 15px #168cff;
-}
-header p{color:#a5b1d1;font-size:12px}
-.container{
- max-width:1000px;
- margin:35px auto;
- padding:15px;
-}
-.card{
- background:#11182d;
- border:1px solid #273451;
- border-radius:18px;
- padding:22px;
- margin-bottom:20px;
- box-shadow:0 0 25px #081c3b;
-}
-h2{font-size:18px;color:#53dcff}
-input{
- width:100%;
- padding:15px;
- margin:10px 0;
- border-radius:10px;
- border:1px solid #34476d;
- background:#080f20;
- color:white;
- font-size:15px;
- outline:none;
-}
-button{
- border:0;
- border-radius:10px;
- padding:14px;
- color:white;
- font-weight:bold;
- cursor:pointer;
- background:linear-gradient(110deg,#087fff,#923cff);
-}
-button:active{transform:scale(.97)}
-.mainbtn{width:100%;margin-top:10px}
-.secondary{
- background:#202c48;
- border:1px solid #52658d;
-}
+body{margin:0;background:#080b18;color:white;font-family:Tahoma,Arial}
+header{text-align:center;padding:22px;background:#10172b;border-bottom:1px solid #263653}
+.logo{font-size:26px;font-weight:bold;color:#40dcff;text-shadow:0 0 15px #168cff}
+header p{color:#9eaccb;font-size:12px}
+main{max-width:1000px;margin:25px auto;padding:14px}
+.card{background:#111a30;border:1px solid #293b5b;border-radius:17px;padding:20px;margin-bottom:18px}
+h2{font-size:18px;color:#4cdbff}
+input{width:100%;padding:14px;margin:8px 0;background:#080f20;border:1px solid #34476d;border-radius:10px;color:white;font-size:15px}
+button{padding:13px 17px;border:0;border-radius:10px;color:white;background:linear-gradient(110deg,#087fff,#923cff);font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.full{width:100%;margin-top:9px}
+.secondary{background:#263652}
+.danger{background:#c52c50}
 .hidden{display:none!important}
-.room-info{
- text-align:center;
- color:#42eaff;
- font-size:18px;
- margin:15px;
-}
-.video-grid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:10px;
-}
-.video-box{
- min-height:130px;
- background:#070d1d;
- border:1px solid #315078;
- border-radius:13px;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- color:#9baacb;
- overflow:hidden;
- position:relative;
-}
-.video-box video{
- width:100%;
- height:100%;
- min-height:130px;
- object-fit:cover;
-}
-.chat{
- height:260px;
- overflow-y:auto;
- background:#080f20;
- border:1px solid #263b60;
- border-radius:12px;
- padding:12px;
- margin:12px 0;
-}
-.message{
- background:#182744;
- border-radius:10px;
- padding:10px;
- margin:8px 0;
- overflow-wrap:anywhere;
-}
-.message.mine{
- background:#153d65;
- margin-right:20px;
-}
-.message small{
- display:block;
- color:#63dfff;
- margin-bottom:5px;
-}
-.controls{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- margin-top:15px;
-}
-.controls button{flex:1;min-width:90px}
-.status{
- text-align:center;
- color:#a6b7d5;
- font-size:13px;
- margin-top:12px;
-}
-footer{
- text-align:center;
- color:#687997;
- padding:30px;
- font-size:12px;
-}
-@media(max-width:500px){
- .container{margin:15px auto}
- .video-box{min-height:110px}
- .logo{font-size:23px}
-}
+.note,.status{font-size:12px;color:#a9bad7;line-height:1.9}
+.roomcode{text-align:center;font-size:23px;color:#4ceaff;letter-spacing:3px;margin:12px}
+.videos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.video{position:relative;min-height:140px;background:#060c19;border:1px solid #315078;border-radius:13px;overflow:hidden}
+.video video{width:100%;height:160px;object-fit:cover;display:block}
+.video span{position:absolute;bottom:7px;right:8px;background:#000a;padding:5px 8px;border-radius:6px;font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+.controls button{flex:1}
+.chat{height:240px;overflow-y:auto;background:#080f20;border:1px solid #293d60;border-radius:12px;padding:10px;margin:12px 0}
+.msg{padding:9px 11px;background:#1b2a48;border-radius:9px;margin:8px 0;overflow-wrap:anywhere}
+.msg.mine{background:#12456b}
+.msg small{display:block;color:#61dfff;margin-bottom:5px}
+.chatrow{display:flex;gap:7px}
+.chatrow input{flex:1;min-width:0}
+.chatrow button{margin:8px 0}
+footer{text-align:center;color:#647590;padding:25px;font-size:12px}
 </style>
 </head>
-
 <body>
-
 <header>
  <div class="logo">VIDEO CALL PLUS</div>
- <p>تماس تصویری و گفتگوی آنلاین</p>
+ <p>تماس تصویری و گفتگوی زنده</p>
 </header>
 
-<div class="container">
-
+<main>
 <section id="home">
-
  <div class="card">
-  <h2>🎥 ایجاد اتاق تماس</h2>
-  <p>یک اتاق جدید بساز و کد آن را برای دوستانت بفرست.</p>
-  <input id="myName" placeholder="نام شما">
-  <button class="mainbtn" onclick="createRoom()">ایجاد اتاق جدید</button>
+  <h2>🎥 ایجاد اتاق جدید</h2>
+  <input id="hostName" maxlength="25" placeholder="نام شما">
+  <button class="full" id="createBtn">ایجاد اتاق</button>
+  <p class="note">شما میزبان هستید. حداکثر دو مهمان می‌توانند وارد شوند.</p>
  </div>
-
  <div class="card">
   <h2>🚀 ورود به اتاق</h2>
-  <p>کد اتاق را وارد کن و به دوستانت ملحق شو.</p>
-  <input id="joinName" placeholder="نام شما">
-  <input id="roomCode" placeholder="کد اتاق">
-  <button class="mainbtn secondary" onclick="joinRoom()">ورود به اتاق</button>
+  <input id="guestName" maxlength="25" placeholder="نام شما">
+  <input id="joinCode" maxlength="6" placeholder="کد اتاق">
+  <button class="full secondary" id="joinBtn">ورود به اتاق</button>
  </div>
-
 </section>
 
-<section id="call" class="hidden">
-
+<section id="meeting" class="hidden">
  <div class="card">
   <h2>اتاق تماس شما</h2>
-  <div class="room-info" id="roomDisplay"></div>
-  <button class="secondary mainbtn" onclick="copyRoom()">کپی کد اتاق</button>
+  <div class="roomcode" id="roomCode"></div>
+  <button class="full secondary" id="copyBtn">کپی کد اتاق</button>
+  <p class="status" id="status">در حال اتصال...</p>
+  <p class="status" id="count">اعضا: ۱ از ۳</p>
  </div>
 
  <div class="card">
-  <h2>📹 تصویر اعضای اتاق</h2>
-
-  <div class="video-grid">
-   <div class="video-box">
+  <h2>📹 تماس تصویری</h2>
+  <div class="videos" id="videos">
+   <div class="video" id="localTile">
     <video id="localVideo" autoplay muted playsinline></video>
-    <span>شما</span>
+    <span id="localLabel">شما</span>
    </div>
-
-   <div class="video-box" id="remote1">👤<br>منتظر عضو دوم</div>
-   <div class="video-box" id="remote2">👤<br>منتظر عضو سوم</div>
-   <div class="video-box" id="remote3">👤<br>منتظر عضو چهارم</div>
   </div>
-
   <div class="controls">
-   <button class="secondary" onclick="toggleCamera()">📷 دوربین</button>
-   <button class="secondary" onclick="toggleMic()">🎤 میکروفون</button>
-   <button style="background:#d52c50" onclick="leaveRoom()">خروج</button>
+   <button class="secondary" id="cameraBtn">📷 خاموش کردن دوربین</button>
+   <button class="secondary" id="micBtn">🎤 خاموش کردن میکروفون</button>
+   <button class="danger" id="leaveBtn">خروج از تماس</button>
   </div>
-
-  <div class="status" id="cameraStatus">دوربین هنوز فعال نشده است.</div>
  </div>
 
  <div class="card">
-  <h2>💬 گفتگوی زنده</h2>
-
+  <h2>💬 چت گروهی</h2>
   <div class="chat" id="chatBox">
-   <div class="message">
-    <small>سیستم</small>
-    به اتاق خوش آمدید!
-   </div>
+   <div class="msg"><small>سیستم</small>به اتاق خوش آمدید.</div>
   </div>
-
-  <input id="chatInput" placeholder="پیام خود را بنویس...">
-  <button class="mainbtn" onclick="sendMessage()">ارسال پیام</button>
+  <div class="chatrow">
+   <input id="chatInput" maxlength="500" placeholder="پیام بنویس...">
+   <button id="sendBtn">ارسال</button>
+  </div>
  </div>
-
 </section>
-</div>
+</main>
 
-<footer>
-VIDEO CALL PLUS © 2026
-</footer>
+<footer>VIDEO CALL PLUS © 2026</footer>
 
 <script>
-let currentRoom="";
-let myStream=null;
-let cameraOn=false;
-let micOn=false;
+const $=id=>document.getElementById(id);
 
-function generateCode(){
- return Math.random().toString(36).substring(2,8).toUpperCase();
-}
+let peer=null;
+let localStream=null;
+let isHost=false;
+let room="";
+let myName="";
+let hostConnection=null;
+let connections=new Map();
+let calls=new Map();
+let participants=new Map();
+let cameraOn=true;
+let micOn=true;
+let ended=false;
 
-function createRoom(){
- const name=document.getElementById("myName").value.trim();
- if(!name){alert("نام خود را وارد کن");return;}
+function setStatus(text){$("status").textContent=text;}
 
- currentRoom=generateCode();
- openCall(name);
-}
-
-function joinRoom(){
- const name=document.getElementById("joinName").value.trim();
- const code=document.getElementById("roomCode").value.trim().toUpperCase();
-
- if(!name || !code){
-  alert("نام و کد اتاق را وارد کن");
-  return;
- }
-
- currentRoom=code;
- openCall(name);
-}
-
-function openCall(name){
- document.getElementById("home").classList.add("hidden");
- document.getElementById("call").classList.remove("hidden");
- document.getElementById("roomDisplay").textContent="کد اتاق: "+currentRoom;
- document.getElementById("cameraStatus").textContent="خوش آمدی "+name;
-}
-
-async function toggleCamera(){
- try{
-  if(!myStream){
-   myStream=await navigator.mediaDevices.getUserMedia({
-    video:true,audio:true
-   });
-   document.getElementById("localVideo").srcObject=myStream;
-   cameraOn=true;
-   micOn=true;
-  }else{
-   cameraOn=!cameraOn;
-   myStream.getVideoTracks().forEach(t=>t.enabled=cameraOn);
-  }
-  document.getElementById("cameraStatus").textContent=
-   cameraOn?"دوربین روشن است":"دوربین خاموش است";
- }catch(e){
-  alert("دسترسی دوربین برقرار نشد. مجوز دوربین را بررسی کن.");
- }
-}
-
-function toggleMic(){
- if(!myStream){
-  alert("ابتدا دوربین را فعال کن");
-  return;
- }
- micOn=!micOn;
- myStream.getAudioTracks().forEach(t=>t.enabled=micOn);
-}
-
-function sendMessage(){
- const input=document.getElementById("chatInput");
- const msg=input.value.trim();
- if(!msg)return;
-
- const box=document.getElementById("chatBox");
- const item=document.createElement("div");
- item.className="message mine";
-
- const name=document.createElement("small");
- name.textContent="شما";
-
- const text=document.createElement("div");
- text.textContent=msg;
-
- item.appendChild(name);
- item.appendChild(text);
- box.appendChild(item);
-
- input.value="";
+function addMessage(name,text,mine=false){
+ const box=$("chatBox");
+ const div=document.createElement("div");
+ div.className="msg"+(mine?" mine":"");
+ const small=document.createElement("small");
+ small.textContent=name;
+ const body=document.createElement("div");
+ body.textContent=text;
+ div.append(small,body);
+ box.appendChild(div);
  box.scrollTop=box.scrollHeight;
 }
 
-function copyRoom(){
- if(navigator.clipboard){
-  navigator.clipboard.writeText(currentRoom)
-   .then(()=>alert("کد اتاق کپی شد"))
-   .catch(()=>alert("کد اتاق: "+currentRoom));
+function updateCount(){
+ $("count").textContent="اعضا: "+(participants.size+1)+" از ۳";
+}
+
+function addParticipant(id,name){
+ if(id===peer.id)return;
+ participants.set(id,name||"مهمان");
+ updateCount();
+}
+
+function removeParticipant(id){
+ participants.delete(id);
+ const tile=$("remote-"+id);
+ if(tile)tile.remove();
+ calls.get(id)?.close();
+ calls.delete(id);
+ connections.get(id)?.close();
+ connections.delete(id);
+ updateCount();
+}
+
+function showStream(id,name,stream){
+ let tile=$("remote-"+id);
+ if(!tile){
+  tile=document.createElement("div");
+  tile.className="video";
+  tile.id="remote-"+id;
+  const video=document.createElement("video");
+  video.autoplay=true;
+  video.playsInline=true;
+  const label=document.createElement("span");
+  label.textContent=name;
+  tile.append(video,label);
+  $("videos").appendChild(tile);
+  video.srcObject=stream;
  }else{
-  alert("کد اتاق: "+currentRoom);
+  tile.querySelector("video").srcObject=stream;
+  tile.querySelector("span").textContent=name;
  }
 }
+
+function startCall(id,name){
+ if(!id||id===peer.id||calls.has(id)||peer.id>id)return;
+ const call=peer.call(id,localStream);
+ if(!call)return;
+ calls.set(id,call);
+ call.on("stream",stream=>showStream(id,name,stream));
+ call.on("close",()=>removeParticipant(id));
+ call.on("error",()=>setStatus("خطا در ارتباط تصویری با "+name));
+}
+
+function acceptCall(call){
+ const id=call.peer;
+ if(calls.has(id)){call.close();return;}
+ calls.set(id,call);
+ call.answer(localStream);
+ call.on("stream",stream=>{
+  const name=participants.get(id)||"مهمان";
+  showStream(id,name,stream);
+ });
+ call.on("close",()=>removeParticipant(id));
+ call.on("error",()=>setStatus("ارتباط تصویری قطع شد."));
+}
+
+function sendToGuests(data){
+ for(const conn of connections.values()){
+  if(conn.open)conn.send(data);
+ }
+}
+
+function handleHostMessage(data){
+ if(data.type==="hello"){
+  if(connections.size>2){
+   hostConnection?.send({type:"full"});
+   return;
+  }
+  const id=data.id;
+  const name=data.name||"مهمان";
+  addParticipant(id,name);
+  const roster=[...participants.entries()].map(([id,name])=>({id,name}));
+  const conn=connections.get(id);
+  conn?.send({type:"roster",peers:roster,hostId:peer.id});
+  sendToGuests({type:"joined",id,name});
+  startCall(id,name);
+ }
+ if(data.type==="chat"){
+  addMessage(data.name,data.text);
+  sendToGuests(data);
+ }
+}
+
+function handleGuestMessage(data){
+ if(data.type==="full"){
+  setStatus("این اتاق پر شده است.");
+  leaveRoom();
+ }
+ if(data.type==="roster"){
+  data.peers.forEach(p=>{
+   addParticipant(p.id,p.name);
+   startCall(p.id,p.name);
+  });
+  startCall(data.hostId,"میزبان");
+  setStatus("به اتاق متصل شدی.");
+ }
+ if(data.type==="joined"){
+  addParticipant(data.id,data.name);
+  startCall(data.id,data.name);
+ }
+ if(data.type==="left"){
+  removeParticipant(data.id);
+ }
+ if(data.type==="chat"){
+  addMessage(data.name,data.text);
+ }
+}
+
+async function begin(name,host,code){
+ if(!window.Peer){
+  alert("کتابخانه تماس بارگذاری نشد. اینترنت را بررسی کن.");
+  return;
+ }
+ if(!navigator.mediaDevices?.getUserMedia){
+  alert("دسترسی دوربین فقط روی سایت HTTPS امکان‌پذیر است.");
+  return;
+ }
+
+ myName=name;
+ isHost=host;
+ room=code;
+ ended=false;
+ setStatus("در حال دریافت اجازه دوربین و میکروفون...");
+
+ try{
+  localStream=await navigator.mediaDevices.getUserMedia({
+   video:{width:{ideal:640},height:{ideal:480}},
+   audio:true
+  });
+ }catch(e){
+  alert("دسترسی دوربین و میکروفون داده نشد.");
+  return;
+ }
+
+ $("localVideo").srcObject=localStream;
+ $("localLabel").textContent=myName;
+ $("roomCode").textContent=room;
+ $("home").classList.add("hidden");
+ $("meeting").classList.remove("hidden");
+
+ peer=host?new Peer("vcp-"+room):new Peer();
+
+ peer.on("open",id=>{
+  setStatus("اتصال برقرار شد. کد اتاق را به مهمان بده.");
+  if(!host){
+   hostConnection=peer.connect("vcp-"+room,{
+    reliable:true,
+    metadata:{name:myName}
+   });
+   hostConnection.on("open",()=>{
+    hostConnection.send({type:"hello",id:peer.id,name:myName});
+    setStatus("درخواست ورود ارسال شد...");
+   });
+   hostConnection.on("data",handleGuestMessage);
+   hostConnection.on("close",()=>setStatus("ارتباط با میزبان قطع شد."));
+  }
+ });
+
+ peer.on("connection",conn=>{
+  if(!isHost)return;
+  if(connections.size>=2){
+   conn.on("open",()=>conn.send({type:"full"}));
+   return;
+  }
+  connections.set(conn.peer,conn);
+  conn.on("data",data=>handleHostMessage(data));
+  conn.on("close",()=> {
+   removeParticipant(conn.peer);
+   sendToGuests({type:"left",id:conn.peer});
+  });
+ });
+
+ peer.on("call",acceptCall);
+
+ peer.on("error",err=>{
+  console.error(err);
+  setStatus("خطای اتصال: "+err.type);
+ });
+
+ participants.clear();
+ updateCount();
+}
+
+$("createBtn").onclick=()=>{
+ const name=$("hostName").value.trim();
+ if(!name){alert("نام خود را وارد کن");return;}
+ const code=Math.random().toString(36).slice(2,8).toUpperCase();
+ begin(name,true,code);
+};
+
+$("joinBtn").onclick=()=>{
+ const name=$("guestName").value.trim();
+ const code=$("joinCode").value.trim().toUpperCase();
+ if(!name||!code){alert("نام و کد اتاق را وارد کن");return;}
+ if(!/^[A-Z0-9]{6}$/.test(code)){alert("کد اتاق باید ۶ حرف یا عدد باشد.");return;}
+ begin(name,false,code);
+};
+
+$("copyBtn").onclick=()=>{
+ navigator.clipboard?.writeText(room)
+ .then(()=>alert("کد اتاق کپی شد."))
+ .catch(()=>alert("کد اتاق: "+room));
+};
+
+$("sendBtn").onclick=sendChat;
+$("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendChat();
+});
+
+function sendChat(){
+ const text=$("chatInput").value.trim();
+ if(!text||!peer)return;
+ const data={type:"chat",name:myName,text};
+ addMessage("شما",text,true);
+ if(isHost)sendToGuests(data);
+ else if(hostConnection?.open)hostConnection.send(data);
+ $("chatInput").value="";
+}
+
+$("cameraBtn").onclick=()=>{
+ if(!localStream)return;
+ cameraOn=!cameraOn;
+ localStream.getVideoTracks().forEach(t=>t.enabled=cameraOn);
+ $("cameraBtn").textContent=cameraOn?"📷 خاموش کردن دوربین":"📷 روشن کردن دوربین";
+};
+
+$("micBtn").onclick=()=>{
+ if(!localStream)return;
+ micOn=!micOn;
+ localStream.getAudioTracks().forEach(t=>t.enabled=micOn);
+ $("micBtn").textContent=micOn?"🎤 خاموش کردن میکروفون":"🎤 روشن کردن میکروفون";
+};
 
 function leaveRoom(){
- if(myStream){
-  myStream.getTracks().forEach(t=>t.stop());
-  myStream=null;
- }
- cameraOn=false;
- micOn=false;
- document.getElementById("localVideo").srcObject=null;
- document.getElementById("call").classList.add("hidden");
- document.getElementById("home").classList.remove("hidden");
+ if(ended)return;
+ ended=true;
+ if(isHost)sendToGuests({type:"left",id:peer?.id});
+ calls.forEach(c=>c.close());
+ connections.forEach(c=>c.close());
+ hostConnection?.close();
+ peer?.destroy();
+ localStream?.getTracks().forEach(t=>t.stop());
+ peer=null;
+ localStream=null;
+ calls.clear();
+ connections.clear();
+ participants.clear();
+ $("videos").innerHTML=`
+ <div class="video" id="localTile">
+ <video id="localVideo" autoplay muted playsinline></video>
+ <span id="localLabel">شما</span></div>`;
+ $("chatBox").innerHTML="";
+ $("meeting").classList.add("hidden");
+ $("home").classList.remove("hidden");
+ $("roomCode").textContent="";
+ $("cameraBtn").textContent="📷 خاموش کردن دوربین";
+ $("micBtn").textContent="🎤 خاموش کردن میکروفون";
 }
-</script>
 
+$("leaveBtn").onclick=leaveRoom;
+</script>
 </body>
 </html>
